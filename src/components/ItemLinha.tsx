@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { AjusteQuantidade } from '@/components/AjusteQuantidade.tsx';
+import type { QuantidadeDigitada } from '@/lib/quantidade.ts';
 import { IconeCerto, IconeFechar } from '@/components/Icones.tsx';
 import { rotuloQuantidade, type Item } from '@/lib/items.ts';
 import { reais } from '@/lib/money.ts';
@@ -14,10 +15,11 @@ type Props = {
   onPreco: (item: Item, preco: number | null) => void;
   onRemover: (item: Item) => void;
   onQuantidade: (item: Item, direcao: 1 | -1) => void;
+  onDefinirQuantidade: (item: Item, quantidade: QuantidadeDigitada) => void;
 };
 
 /** Tocar no item = ele cai no cofo. "Tem em casa" manda pra prateleira. Tocar na quantidade abre o − e +. */
-export function ItemLinha({ item, onCofo, onCasa, onVoltar, onPreco, onRemover, onQuantidade }: Props) {
+export function ItemLinha({ item, onCofo, onCasa, onVoltar, onPreco, onRemover, onQuantidade, onDefinirQuantidade }: Props) {
   const [saindo, setSaindo] = useState(false);
   const [editando, setEditando] = useState(false);
   const [ajustando, setAjustando] = useState(false);
@@ -103,7 +105,7 @@ export function ItemLinha({ item, onCofo, onCasa, onVoltar, onPreco, onRemover, 
       {!noCofo &&
         (ajustando ? (
           <div className="flex items-center gap-2 pl-11">
-            <AjusteQuantidade item={item} onMudar={onQuantidade} />
+            <AjusteQuantidade item={item} onMudar={onQuantidade} onDefinir={onDefinirQuantidade} />
             <button
               type="button"
               onClick={() => setAjustando(false)}

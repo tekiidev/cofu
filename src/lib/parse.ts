@@ -44,6 +44,11 @@ export function normalizar(texto: string) {
   return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 }
 
+/** "quilos" → "kg", "Litro" → "L". null se não for uma unidade conhecida. */
+export function unidadeConhecida(palavra: string) {
+  return UNIDADES[normalizar(palavra)] ?? null;
+}
+
 export function categorizar(nome: string): Categoria {
   const n = ` ${normalizar(nome)} `;
   // Frases mais longas primeiro: "leite em po" é mercearia, "leite" é laticínio.
