@@ -26,6 +26,7 @@ import {
 } from '@/lib/db.ts';
 import { CATEGORIAS, type Item, type ItemSugerido } from '@/lib/items.ts';
 import { reais, situacao } from '@/lib/money.ts';
+import { definirQuantidade, type QuantidadeDigitada } from '@/lib/quantidade.ts';
 import { Assinatura } from '@/components/Assinatura.tsx';
 
 export default function Inicio() {
@@ -145,6 +146,7 @@ export default function Inicio() {
     onVoltar: (i: Item) => mudarEstado(i.id, 'lista'),
     onPreco: (i: Item, preco: number | null) => atualizarItem(i.id, { preco }),
     onQuantidade: (i: Item, d: 1 | -1) => mudarQuantidade(i.id, d),
+    onDefinirQuantidade: (i: Item, q: QuantidadeDigitada) => atualizarItem(i.id, definirQuantidade(i, q)),
     onRemover: (i: Item) => removerItem(i.id),
   };
 
@@ -203,6 +205,7 @@ export default function Inicio() {
             onCofo={props.onCofo}
             onVoltar={props.onVoltar}
             onQuantidade={props.onQuantidade}
+            onDefinirQuantidade={props.onDefinirQuantidade}
           />
         </>
       )}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AjusteQuantidade } from '@/components/AjusteQuantidade.tsx';
+import type { QuantidadeDigitada } from '@/lib/quantidade.ts';
 import { Cofo } from '@/components/Cofo.tsx';
 import { IconeSom } from '@/components/Icones.tsx';
 import { Pixel } from '@/components/Pixel.tsx';
@@ -21,6 +22,7 @@ type Props = {
   onCofo: (item: Item) => void;
   onVoltar: (item: Item) => void;
   onQuantidade: (item: Item, direcao: 1 | -1) => void;
+  onDefinirQuantidade: (item: Item, quantidade: QuantidadeDigitada) => void;
 };
 
 type Arrasto = { item: Item; figura: NomeFigura; x: number; y: number; sobre: boolean };
@@ -33,7 +35,7 @@ const LIMIAR = 12;
  * Arraste o item pro cofo, ou só toque nele (arrastar nunca é o único jeito).
  * O botão de som lê o nome e a quantidade em voz alta.
  */
-export function ModoFiguras({ lista, cofo, noCofo, progresso, temPreco, estourou, pulso, onCofo, onVoltar, onQuantidade }: Props) {
+export function ModoFiguras({ lista, cofo, noCofo, progresso, temPreco, estourou, pulso, onCofo, onVoltar, onQuantidade, onDefinirQuantidade }: Props) {
   const alvo = useRef<HTMLDivElement>(null);
   const inicio = useRef<{ id: number; x: number; y: number } | null>(null);
   const arrastou = useRef(false);
@@ -133,7 +135,7 @@ export function ModoFiguras({ lista, cofo, noCofo, progresso, temPreco, estourou
                 <Pixel figura={figura} className="h-14 w-14" />
                 <span className="text-lg leading-tight break-words">{item.nome}</span>
               </button>
-              <AjusteQuantidade item={item} onMudar={onQuantidade} />
+              <AjusteQuantidade className="justify-center" item={item} onMudar={onQuantidade} onDefinir={onDefinirQuantidade} />
               {comVoz && (
                 <button
                   type="button"
