@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Atkinson_Hyperlegible, Fraunces } from 'next/font/google';
 import { RegistrarServiceWorker } from '@/components/RegistrarServiceWorker.tsx';
+import { PreferenciaDeLetra } from '@/components/LetraMaior.tsx';
 import './globals.css';
 
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap' });
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // atributos __gcr* antes do React carregar. Só ignora atributos deste elemento.
     <html lang="pt-BR" className={`${fraunces.variable} ${atkinson.variable}`} suppressHydrationWarning>
       <body>
+        <PreferenciaDeLetra />
         {children}
         <RegistrarServiceWorker />
       </body>

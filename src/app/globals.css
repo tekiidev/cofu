@@ -129,3 +129,7 @@ body {
   .lixo-mic, .lixo-balde, .lixo-tampa, .pulo, .entrar { animation: none; }
   .trancar { display: none; }
 }
+
+html[data-letra-maior] {
+  font-size: max(20px, 125%);
+}
