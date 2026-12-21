@@ -1,4 +1,8 @@
 const CHAVE = 'cofu-letra-maior';
+export const ATRIBUTO_LETRA = 'data-letra-maior';
+
+/** Roda no <head>, antes de a página aparecer, pra letra não pular depois de carregar. */
+export const SCRIPT_LETRA = `try{if(localStorage.getItem('${CHAVE}')==='1')document.documentElement.setAttribute('${ATRIBUTO_LETRA}','')}catch(e){}`;
 
 export function lerLetraMaior() {
   try {

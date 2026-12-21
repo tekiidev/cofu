@@ -1,18 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { lerLetraMaior, salvarLetraMaior } from '@/lib/letraMaior.ts';
+import { ATRIBUTO_LETRA as ATRIBUTO, lerLetraMaior, salvarLetraMaior } from '@/lib/letraMaior.ts';
 
-const ATRIBUTO = 'data-letra-maior';
-
-/** Restaura a preferência mesmo nas telas que não mostram o botão. */
-export function PreferenciaDeLetra() {
-  useEffect(() => {
-    if (lerLetraMaior()) document.documentElement.toggleAttribute(ATRIBUTO, true);
-  }, []);
-  return null;
-}
-
+/** Liga e desliga a letra maior. A escolha volta ao abrir pelo SCRIPT_LETRA do layout. */
 export function LetraMaior() {
   const [ativa, setAtiva] = useState(false);
   useEffect(() => {
@@ -28,7 +19,7 @@ export function LetraMaior() {
         salvarLetraMaior(!ativa);
         setAtiva(!ativa);
       }}
-      className={`flex min-h-11 items-center justify-center gap-2 rounded-full px-3 text-base font-bold ring-2 ${
+      className={`flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-base font-bold ring-2 ${
         ativa ? 'bg-babacu text-areia ring-babacu' : 'bg-white text-babacu ring-babacu/25'
       }`}
     >

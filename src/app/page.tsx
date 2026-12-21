@@ -9,6 +9,7 @@ import { Entrada } from '@/components/Entrada.tsx';
 import { IconeVoltar } from '@/components/Icones.tsx';
 import { Pixel } from '@/components/Pixel.tsx';
 import { ItemLinha } from '@/components/ItemLinha.tsx';
+import { LetraMaior } from '@/components/LetraMaior.tsx';
 import { ModoFiguras } from '@/components/ModoFiguras.tsx';
 import {
   adicionarItens,
@@ -172,16 +173,17 @@ export default function Inicio() {
   return (
     // pb: espaço pra lista não ficar atrás da caixa de escrever, que fica presa embaixo.
     <main className="mx-auto flex max-w-xl flex-col gap-4 px-4 pb-40 pt-5">
-      <header className="flex items-center justify-between">
+      <header className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-titulo text-4xl font-semibold text-babacu">cofu</h1>
-        <div className="flex items-center gap-2">
-          {!online && <span className="rounded-full bg-areia-escura px-3 py-1 text-sm text-babacu">sem internet</span>}
+        {!online && <span className="rounded-full bg-areia-escura px-3 py-1 text-sm text-babacu">sem internet</span>}
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto">
+          <LetraMaior />
           <button
             type="button"
             onClick={trocarModo}
             aria-pressed={modo === 'figuras'}
-            className={`flex min-h-11 items-center gap-2 rounded-full px-3 text-base font-bold ring-2 ${
-              modo === 'figuras' ? 'bg-babacu text-areia ring-babacu' : 'bg-white/70 text-babacu ring-babacu/25'
+            className={`flex min-h-11 items-center gap-1.5 rounded-full px-2 text-base font-bold ring-2 ${
+              modo === 'figuras' ? 'bg-babacu text-areia ring-babacu' : 'bg-white/70 text-babacu ring-babacu/25 backdrop-blur'
             }`}
           >
             <Pixel figura="banana" className="h-6 w-6" />
@@ -213,7 +215,7 @@ export default function Inicio() {
       {modo === 'lista' && (
         <>
       {/* Cofo + orçamento */}
-      <section className="flex items-center gap-4 rounded-3xl bg-areia-escura/70 p-4">
+      <section className="resumo-do-cofo flex items-center gap-4 rounded-3xl bg-areia-escura/70 p-4">
         <Cofo progresso={s.progresso} estourou={s.estourou} pulso={pulso} />
         <div className="min-w-0 flex-1">
           <p className="text-base text-babacu/80">No cofo</p>
@@ -221,7 +223,7 @@ export default function Inicio() {
           <p className={`text-base ${s.estourou ? 'font-bold text-terracota' : 'text-folha'}`} aria-live="polite">
             {s.mensagem}
           </p>
-          <label className="mt-2 flex items-center gap-2 text-base text-babacu/80">
+          <label className="mt-2 flex flex-wrap items-center gap-2 text-base text-babacu/80">
             Orçamento
             <input
               suppressHydrationWarning // autofill do celular injeta __gcruniqueid
