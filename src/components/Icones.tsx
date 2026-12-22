@@ -128,3 +128,23 @@ export function IconeMenos({ className = 'h-5 w-5' }: Props) {
     </svg>
   );
 }
+
+export function IconeCompartilhar({ className = 'h-6 w-6' }: Props) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M12 15V4" />
+      <path d="M8 8l4-4 4 4" />
+      <path d="M6 11v8.5h12V11" />
+    </svg>
+  );
+}
+
+export function IconeInstalar({ className = 'h-6 w-6' }: Props) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M12 4v11" />
+      <path d="M8 11l4 4 4-4" />
+      <path d="M5 19.5h14" />
+    </svg>
+  );
+}
