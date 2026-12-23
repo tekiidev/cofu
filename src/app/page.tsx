@@ -10,6 +10,7 @@ import { IconeVoltar } from '@/components/Icones.tsx';
 import { Pixel } from '@/components/Pixel.tsx';
 import { ItemLinha } from '@/components/ItemLinha.tsx';
 import { ModoFiguras } from '@/components/ModoFiguras.tsx';
+import { LetraMaior } from '@/components/LetraMaior.tsx';
 import {
   adicionarItens,
   atualizarItem,
@@ -176,6 +177,7 @@ export default function Inicio() {
         <h1 className="font-titulo text-4xl font-semibold text-babacu">cofu</h1>
         <div className="flex items-center gap-2">
           {!online && <span className="rounded-full bg-areia-escura px-3 py-1 text-sm text-babacu">sem internet</span>}
+          <LetraMaior compacto />
           <button
             type="button"
             onClick={trocarModo}
