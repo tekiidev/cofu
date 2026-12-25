@@ -129,3 +129,16 @@ body {
   .lixo-mic, .lixo-balde, .lixo-tampa, .pulo, .entrar { animation: none; }
   .trancar { display: none; }
 }
+
+html[data-letra-maior] {
+  font-size: max(20px, 125%);
+}
+
+/* Com a letra maior, o cesto sobe e o valor do cofo ganha a largura toda. */
+html[data-letra-maior] .resumo-do-cofo {
+  flex-direction: column;
+  align-items: stretch;
+}
+html[data-letra-maior] .resumo-do-cofo > svg {
+  align-self: center;
+}

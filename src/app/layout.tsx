@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Atkinson_Hyperlegible, Fraunces } from 'next/font/google';
 import { RegistrarServiceWorker } from '@/components/RegistrarServiceWorker.tsx';
+import { SCRIPT_LETRA } from '@/lib/letraMaior.ts';
 import './globals.css';
 
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap' });
@@ -30,6 +31,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // suppressHydrationWarning: o navegador do celular (autofill do Google) injeta
     // atributos __gcr* antes do React carregar. Só ignora atributos deste elemento.
     <html lang="pt-BR" className={`${fraunces.variable} ${atkinson.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_LETRA }} />
+      </head>
       <body>
         {children}
         <RegistrarServiceWorker />
