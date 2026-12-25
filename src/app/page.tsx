@@ -29,6 +29,7 @@ import { CATEGORIAS, type Item, type ItemSugerido } from '@/lib/items.ts';
 import { reais, situacao } from '@/lib/money.ts';
 import { definirQuantidade, type QuantidadeDigitada } from '@/lib/quantidade.ts';
 import { Assinatura } from '@/components/Assinatura.tsx';
+import { ConviteInstalar } from '@/components/BotaoInstalar.tsx';
 
 export default function Inicio() {
   const itens = useLiveQuery(() => db.itens.orderBy('criadoEm').toArray(), [], [] as Item[]);
@@ -191,6 +192,8 @@ export default function Inicio() {
           </button>
         </div>
       </header>
+
+      <ConviteInstalar />
 
       {modo === 'figuras' && (
         <>
