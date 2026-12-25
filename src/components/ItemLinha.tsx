@@ -39,7 +39,7 @@ export function ItemLinha({ item, onCofo, onCasa, onVoltar, onPreco, onRemover, 
         type="button"
         onClick={tocar}
         aria-label={noCofo ? `Tirar ${item.nome} do cofo` : `Colocar ${item.nome} no cofo`}
-        className="flex min-h-12 flex-1 items-center gap-3 rounded-xl px-2 text-left"
+        className="flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-xl px-2 text-left"
       >
         <span
           aria-hidden="true"
@@ -50,7 +50,7 @@ export function ItemLinha({ item, onCofo, onCasa, onVoltar, onPreco, onRemover, 
           {noCofo && <IconeCerto />}
         </span>
         <span className="min-w-0">
-          <span className={`block truncate text-lg ${noCofo ? 'text-babacu/50 line-through' : ''}`}>{item.nome}</span>
+          <span className={`block wrap-anywhere text-lg ${noCofo ? 'text-babacu/50 line-through' : ''}`}>{item.nome}</span>
           {noCofo && qtd && <span className="block text-base text-babacu/70">{qtd}</span>}
         </span>
       </button>

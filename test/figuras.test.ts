@@ -25,8 +25,18 @@ test('frase mais longa ganha: água sanitária não é água', () => {
   assert.equal(figuraDoItem('Leite', 'Laticínios e ovos'), 'leite');
 });
 
+test('distingue alimentos do hortifrúti, inclusive com pontuação e nomes regionais', () => {
+  assert.equal(figuraDoItem('Cenouras', 'Hortifrúti'), 'cenoura');
+  assert.equal(figuraDoItem('Batata-doce, lavada', 'Hortifrúti'), 'batata');
+  assert.equal(figuraDoItem('Alface crespa', 'Hortifrúti'), 'alface');
+  assert.equal(figuraDoItem('Limões-taiti', 'Hortifrúti'), 'limao');
+  assert.equal(figuraDoItem('Macaxeira', 'Hortifrúti'), 'macaxeira');
+  assert.equal(figuraDoItem('Mandioca', 'Hortifrúti'), 'macaxeira');
+  assert.equal(figuraDoItem('Suco de laranja', 'Bebidas'), 'garrafa');
+});
+
 test('sem figura própria usa a da categoria', () => {
-  assert.equal(figuraDoItem('Macaxeira', 'Hortifrúti'), 'cenoura');
+  assert.equal(figuraDoItem('Goiaba', 'Hortifrúti'), 'hortifruti');
   assert.equal(figuraDoItem('Pilha', 'Outros'), 'caixa');
 });
 

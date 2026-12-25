@@ -133,7 +133,7 @@ export function ModoFiguras({ lista, cofo, noCofo, progresso, temPreco, estourou
                 className="flex min-h-20 w-full select-none flex-col items-center justify-center gap-1 rounded-2xl p-2 text-center"
               >
                 <Pixel figura={figura} className="h-14 w-14" />
-                <span className="text-lg leading-tight break-words">{item.nome}</span>
+                <span className="min-w-0 max-w-full wrap-anywhere text-lg leading-tight">{item.nome}</span>
               </button>
               <AjusteQuantidade className="justify-center" item={item} onMudar={onQuantidade} onDefinir={onDefinirQuantidade} />
               {comVoz && (
